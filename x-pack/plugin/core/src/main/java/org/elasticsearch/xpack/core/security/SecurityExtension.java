@@ -34,11 +34,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * An SPI extension point allowing to plug in custom functionality in x-pack authentication module.
  */
 public interface SecurityExtension {
+
+    /**
+     * Optional observer for a single unrestricted keyword term search. Only the security
+     * plugin may issue a view. A skipped callback conveys no information about matches.
+     * The observer cannot replace results or veto Elasticsearch's query or fetch phase.
+     */
+    default Consumer<AuthorizedTermView> getAuthorizedTermObserver() {
+        return null;
+    }
 
     /**
      * This interface provides access to components (clients and services) that may be used
